@@ -18,8 +18,9 @@ HTMX for partial swaps, Alpine.js for the two-step delete confirm.
   peak sun elevation, declination, share of 24h, and the change vs. yesterday.
 - **Season phase** — labels the moment: *Lengthening*, *Shortening*, *Solstice ridge*,
   *Midnight sun*, *Polar night*.
-- **Latitude presets** — Arctic 66.6°, London, New York, Tokyo, Equator, Sydney, or type any
-  latitude in (−89.9 … 89.9). The heat ramp re-paints instantly.
+- **Latitude presets** — Arctic 66.6°, London, New York, Tokyo, Leh, New Delhi, Ahmedabad,
+  Mumbai, Bengaluru, Kochi, Equator, Sydney, or type any latitude in (−89.9 … 89.9). Chips are
+  ordered north to south, and the heat ramp re-paints instantly.
 - **Notes on a day** — lightweight per-day events with optional time, toggle-done and
   two-step delete, persisted to `/storage/events.json` (atomic temp-file + rename, mutex
   guarded).

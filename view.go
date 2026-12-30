@@ -154,6 +154,12 @@ var presetLats = []struct {
 	{"London 51.5°", 51.5},
 	{"New York 40.7°", 40.7},
 	{"Tokyo 35.7°", 35.7},
+	{"Leh 34.2°", 34.2},
+	{"New Delhi 28.6°", 28.6},
+	{"Ahmedabad 23.0°", 23.0},
+	{"Mumbai 19.1°", 19.1},
+	{"Bengaluru 13.0°", 13.0},
+	{"Kochi 10.0°", 10.0},
 	{"Equator 0°", 0},
 	{"Sydney -33.9°", -33.9},
 }
