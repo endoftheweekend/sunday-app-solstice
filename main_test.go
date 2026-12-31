@@ -331,6 +331,33 @@ func TestCalendarPartialPushesURL(t *testing.T) {
 	if !strings.Contains(body, "Southern") && !strings.Contains(body, "33.9°S") {
 		t.Errorf("latitude should be reflected in the panel")
 	}
+	// The header latitude lives outside #calendar, so without an out-of-band
+	// swap it goes stale after every HTMX navigation (chips, month, day, today).
+	if !strings.Contains(body, `id="header-lat" hx-swap-oob="true"`) {
+		t.Errorf("calendar partial must carry an OOB swap for the header latitude")
+	}
+}
+
+// TestFullPageSingleHeaderLatID guards the other half of the OOB contract: the
+// full page must render the header span exactly once and must not emit an OOB
+// element, otherwise HTMX would see a duplicate id.
+func TestFullPageSingleHeaderLatID(t *testing.T) {
+	mux, _ := newTestServer(t, "/apps/solstice")
+
+	req := httptest.NewRequest(http.MethodGet, "/?y=2026&m=12&lat=-33.9&d=2026-12-21", nil)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("index code = %d", rec.Code)
+	}
+	body := rec.Body.String()
+	if got := strings.Count(body, `id="header-lat"`); got != 1 {
+		t.Errorf("full page has %d header-lat ids, want 1", got)
+	}
+	if strings.Contains(body, "hx-swap-oob") {
+		t.Errorf("full page must not contain an OOB swap")
+	}
 }
 
 func TestEventHTMXFlow(t *testing.T) {

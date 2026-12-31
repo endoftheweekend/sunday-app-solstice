@@ -87,7 +87,7 @@ const pageTemplate = `{{define "page"}}<!doctype html>
         </svg>
       </span>
       <span class="truncate text-sm font-semibold tracking-tight">{{.AppName}}</span>
-      <span class="hidden truncate text-[11px] text-[var(--muted)] sm:inline">daylight calendar · {{.LatLabel}}</span>
+      <span id="header-lat" class="hidden truncate text-[11px] text-[var(--muted)] sm:inline">daylight calendar · {{.LatLabel}}</span>
       <div class="ml-auto flex shrink-0 items-center gap-2">
         <span class="hidden rounded-full border border-[var(--border)] px-2 py-1 text-[11px] text-[var(--muted)] sm:inline">{{.EventTotal}} notes</span>
         <button type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"
@@ -325,6 +325,7 @@ const calendarTemplate = `{{define "calendar"}}
     </section>
   </div>
 </div>
+{{if .OOB}}<span id="header-lat" hx-swap-oob="true" class="hidden truncate text-[11px] text-[var(--muted)] sm:inline">daylight calendar · {{.LatLabel}}</span>{{end}}
 {{end}}`
 
 var tmpls = template.Must(template.New("solstice").Parse(pageTemplate + calendarTemplate))
@@ -478,6 +479,7 @@ func noticeClass(kind string) string {
 
 func (s *server) renderCalendar(w http.ResponseWriter, r *http.Request, c Ctx, now time.Time, notice, kind string) {
 	view := s.buildView(c, now, notice, kind)
+	view.OOB = true
 	canonical := Ctx{Y: view.Month.Year, M: view.Month.Month, D: view.Day.Date, Lat: c.Lat}
 	href := URL(s.base, "/?") + canonical.Query()
 	w.Header().Set("HX-Push-Url", href)
