@@ -153,6 +153,7 @@ const calendarTemplate = `{{define "calendar"}}
     </div>
     <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
       <span class="text-[10px] uppercase tracking-wide text-[var(--muted)]">Latitude</span>
+      <span class="rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-medium text-[var(--text)]" data-lat-label>{{.LatLabel}}</span>
       {{range .Presets}}
       <a href="{{.Link.Href}}" hx-get="{{.Link.HxGet}}" hx-target="#calendar" hx-swap="outerHTML"
          class="inline-flex h-9 items-center rounded-full border px-3 text-[11px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] {{if eq .Lat $.LatValue}}border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]{{else}}border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]{{end}}">{{.Name}}</a>
