@@ -108,9 +108,13 @@ body {
 .btn-accent:hover { background-color: var(--accent-hover); }
 .btn-accent:active { transform: translateY(1px); }
 
-/* Theme toggle icon swap, purely CSS driven */
-[data-theme="light"] .icon-moon { display: none; }
-[data-theme="dark"] .icon-sun { display: none; }
+/* Theme toggle icon swap, purely CSS driven (style guide §4.4).
+   Mirrored verbatim from kernel/ui/static/app.css — the .theme-icon-* class
+   names are the kernel's canonical hooks. Do not rename them. */
+.theme-toggle .theme-icon-sun { display: block; }
+.theme-toggle .theme-icon-moon { display: none; }
+[data-theme="light"] .theme-toggle .theme-icon-sun { display: none; }
+[data-theme="light"] .theme-toggle .theme-icon-moon { display: block; }
 
 /* Thin scrollbars */
 * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }

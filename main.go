@@ -70,7 +70,9 @@ const pageTemplate = `{{define "page"}}<!doctype html>
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230e0f12'/%3E%3Cpath d='M6 20a10 10 0 0 1 20 0z' fill='%23d97757'/%3E%3Crect x='6' y='21.5' width='20' height='2' rx='1' fill='%23e6b873'/%3E%3Crect x='10' y='25' width='12' height='1.6' rx='0.8' fill='%239c82c9' fill-opacity='0.5'/%3E%3C/svg%3E">
+  <!-- Canonical Horizon Sun favicon — verbatim from kernel/ui/layout.ts
+       (FAVICON_DATA_URI, docs/kernel-ui.md §3). Do not hand-roll per-app. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%224%22%20y1%3D%226%22%20x2%3D%2228%22%20y2%3D%2224%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23e6b873%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23d97757%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239c82c9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%230e0f12%22%2F%3E%3Cpath%20d%3D%22M6.5%2019.5a9.5%209.5%200%200%201%2019%200Z%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2221.5%22%20width%3D%2224%22%20height%3D%222.6%22%20rx%3D%221.3%22%20fill%3D%22%23e5e7eb%22%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="{{.CSSURL}}">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
@@ -79,25 +81,32 @@ const pageTemplate = `{{define "page"}}<!doctype html>
 <body class="min-h-[100dvh] ambient-bg">
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-translucent)] backdrop-blur-md">
     <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:px-5">
-      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-        <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
-          <path d="M4 16a8 8 0 0 1 16 0z" fill="currentColor"/>
-          <rect x="4" y="17.3" width="16" height="1.6" rx="0.8" fill="currentColor" fill-opacity="0.9"/>
-          <rect x="7.5" y="20" width="9" height="1.4" rx="0.7" fill="currentColor" fill-opacity="0.45"/>
+      <a href="{{.MonthURL}}"
+         class="inline-flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 text-[var(--text)] no-underline transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+        <!-- Canonical Horizon Sun mark — verbatim from kernel/ui/layout.ts
+             (brandSpark(22, "tb-spark"), docs/kernel-ui.md §3). -->
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+          <defs>
+            <linearGradient id="tb-spark" x1="4" y1="6" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e6b873"/><stop offset="0.55" stop-color="#d97757"/><stop offset="1" stop-color="#9c82c9"/>
+            </linearGradient>
+          </defs>
+          <path d="M6.5 19.5a9.5 9.5 0 0 1 19 0Z" fill="url(#tb-spark)"/>
+          <rect x="4" y="21.5" width="24" height="2.4" rx="1.2" fill="currentColor" fill-opacity="0.9"/>
+          <rect x="8.5" y="25.8" width="15" height="2" rx="1" fill="currentColor" fill-opacity="0.45"/>
         </svg>
-      </span>
-      <span class="truncate text-sm font-semibold tracking-tight">{{.AppName}}</span>
+        <span class="text-[15px] font-semibold tracking-tight">{{.AppName}}</span>
+      </a>
       <span id="header-lat" class="hidden truncate text-[11px] text-[var(--muted)] sm:inline">daylight calendar · {{.LatLabel}}</span>
       <div class="ml-auto flex shrink-0 items-center gap-2">
         <span class="hidden rounded-full border border-[var(--border)] px-2 py-1 text-[11px] text-[var(--muted)] sm:inline">{{.EventTotal}} notes</span>
-        <button type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"
-          class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
-          <svg class="icon-sun h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
-          </svg>
-          <svg class="icon-moon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8z"/>
-          </svg>
+        <!-- Canonical theme toggle — verbatim from kernel/ui/layout.ts
+             (themeToggle(), docs/kernel-ui.md §4.4). The theme-icon-* class
+             names are the CSS hooks; do not rename them per-app. -->
+        <button type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to light theme"
+          class="theme-toggle inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+          <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </div>
@@ -109,10 +118,11 @@ const pageTemplate = `{{define "page"}}<!doctype html>
     window.SOLSTICE_BASE = "{{.BasePath}}";
     (function () {
       var root = document.documentElement;
+      /* Polarity matches the kernel: aria-pressed reflects "dark is active". */
       function sync(btn) {
-        var light = root.getAttribute("data-theme") === "light";
-        btn.setAttribute("aria-pressed", light ? "true" : "false");
-        btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+        var dark = root.getAttribute("data-theme") === "dark";
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+        btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
       }
       document.addEventListener("click", function (ev) {
         var btn = ev.target && ev.target.closest ? ev.target.closest("[data-theme-toggle]") : null;
