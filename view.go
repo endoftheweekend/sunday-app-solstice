@@ -144,6 +144,10 @@ type MainView struct {
 	Calendar   string
 	EventsURL  string
 	EventTotal int
+	// OOB is true only when rendering the HTMX partial, so the header
+	// latitude gets an out-of-band swap without duplicating the id in the
+	// full page render.
+	OOB bool
 }
 
 var presetLats = []struct {
